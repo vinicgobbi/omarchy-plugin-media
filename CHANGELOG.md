@@ -1,3 +1,9 @@
+## v0.2.2 (2026-12-15)
+
+### Perf
+
+- **bar**: para a rolagem do título quando a barra não está visível
+
 ## v0.2.1 (2026-11-03)
 
 ### Fix
