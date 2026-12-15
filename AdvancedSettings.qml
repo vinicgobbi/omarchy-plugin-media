@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "MediaModel.js" as MediaModel
 
 // "Advanced options" view shown inside the popup. It only reads the
@@ -14,7 +15,7 @@ Column {
   id: root
 
   property var prefs: ({})
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property string fontFamily: Style.font.family
   // Current track, used by the live preview.
   property string sampleTitle: ""
@@ -37,7 +38,7 @@ Column {
   // "Name ........ control" line, optionally with a small explanation.
   component Option: Item {
     id: opt
-    property color fg: Color.foreground
+    property color fg: Commons.Color.foreground
     property string family: Style.font.family
     property string label: ""
     property string hint: ""
@@ -87,7 +88,7 @@ Column {
   // Half-width "Name [switch]" cell for the two-column grid.
   component Cell: Item {
     id: cell
-    property color fg: Color.foreground
+    property color fg: Commons.Color.foreground
     property string family: Style.font.family
     property string label: ""
     default property alias control: cellControl.children
@@ -118,7 +119,7 @@ Column {
 
   // Small explanation under a control.
   component Hint: Text {
-    property color fg: Color.foreground
+    property color fg: Commons.Color.foreground
     property string family: Style.font.family
     textFormat: Text.PlainText
     color: Qt.darker(fg, 1.5)
