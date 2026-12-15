@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Services.Mpris
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "MediaModel.js" as MediaModel
 
 BarWidget {
@@ -89,14 +90,14 @@ BarWidget {
     implicitWidth: liveText.implicitWidth + Style.space(8)
     implicitHeight: liveText.implicitHeight + Style.space(2)
     radius: height / 2
-    color: Color.urgent
+    color: Commons.Color.urgent
 
     Text {
       id: liveText
       anchors.centerIn: parent
       textFormat: Text.PlainText
       text: "LIVE"
-      color: Color.background
+      color: Commons.Color.background
       font.family: parent.family
       font.pixelSize: parent.pixelSize
       font.bold: true
@@ -108,7 +109,7 @@ BarWidget {
   component BarButton: Item {
     id: btn
     property string glyphText: ""
-    property color fg: Color.foreground
+    property color fg: Commons.Color.foreground
     property string family: ""
     property real pixelSize: 12
     property bool active: true
@@ -128,7 +129,7 @@ BarWidget {
       textFormat: Text.PlainText
       anchors.centerIn: parent
       text: btn.glyphText
-      color: hit.containsMouse && hit.enabled ? Color.accent : btn.fg
+      color: hit.containsMouse && hit.enabled ? Commons.Color.accent : btn.fg
       font.family: btn.family
       font.pixelSize: btn.pixelSize
     }
@@ -509,8 +510,8 @@ BarWidget {
             width: Style.space(64)
             height: Style.space(64)
             radius: Style.spacing.labelGap
-            color: Style.normalFillFor(root.bar.foreground, Color.accent)
-            borderSpec: Border.controlSpec("normal", root.bar.foreground, Color.accent)
+            color: Style.normalFillFor(root.bar.foreground, Commons.Color.accent)
+            borderSpec: Border.controlSpec("normal", root.bar.foreground, Commons.Color.accent)
 
             Image {
               anchors.fill: parent
@@ -588,7 +589,7 @@ BarWidget {
             width: parent.width - popupLiveBadge.width - parent.spacing
             height: Style.space(4)
             radius: height / 2
-            color: Color.urgent
+            color: Commons.Color.urgent
           }
         }
 
@@ -659,7 +660,7 @@ BarWidget {
                 width: progress.length > 0 ? parent.width * progress.shown / progress.length : 0
                 height: parent.height
                 radius: parent.radius
-                color: Color.accent
+                color: Commons.Color.accent
               }
             }
 
@@ -672,7 +673,7 @@ BarWidget {
               anchors.verticalCenter: parent.verticalCenter
               x: Math.max(0, Math.min(seekBar.width - size,
                 (progress.length > 0 ? seekBar.width * progress.shown / progress.length : 0) - size / 2))
-              color: Color.accent
+              color: Commons.Color.accent
               border.width: Style.space(2)
               border.color: root.bar.foreground
 
@@ -850,7 +851,7 @@ BarWidget {
                 width: parent.width * volume.level
                 height: parent.height
                 radius: parent.radius
-                color: Color.accent
+                color: Commons.Color.accent
               }
             }
 
@@ -861,7 +862,7 @@ BarWidget {
               radius: size / 2
               anchors.verticalCenter: parent.verticalCenter
               x: Math.max(0, Math.min(volumeBar.width - size, volumeBar.width * volume.level - size / 2))
-              color: Color.accent
+              color: Commons.Color.accent
               border.width: Style.space(2)
               border.color: root.bar.foreground
             }
