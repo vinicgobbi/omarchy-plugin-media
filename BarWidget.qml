@@ -70,6 +70,9 @@ BarWidget {
     return (h > 0 ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (sec < 10 ? "0" : "") + sec
   }
   property bool settingsOpen: false
+  // Lets the bar tell this widget when a fullscreen window covers it
+  // (underFullscreen, Omarchy 4.6+), so the title stops scrolling there.
+  readonly property bool acceptsUnderFullscreen: true
   readonly property var sourcePlayers: mediaService ? mediaService.sourcePlayers : []
 
   readonly property bool hasMedia: activePlayer !== null && (activePlayer.trackTitle || activePlayer.trackArtist)
@@ -361,7 +364,12 @@ BarWidget {
 
         NumberAnimation on x {
           id: scrollAnim
-          running: labelText.needsScroll && !root.popupOpen && !root.bar.vertical
+          // Each frame of the scroll redraws the bar, so, like the built-in
+          // media widget, it only runs while this bar is actually on screen.
+          // barHidden, sessionLocked and underFullscreen are unset (false)
+          // before Omarchy 4.6.
+          running: labelText.needsScroll && root.visible && !root.popupOpen && !root.bar.vertical
+            && !root.bar.barHidden && !root.bar.sessionLocked && !root.underFullscreen && !Style.reduceMotion
           loops: Animation.Infinite
           duration: Math.max(6000, labelText.implicitWidth * 25)
           from: scrollClip.width

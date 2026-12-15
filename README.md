@@ -5,6 +5,13 @@ from the built-in `omarchy.media`. It shows what's playing over MPRIS and
 opens a popup with playback controls and a live progress bar you can seek
 with. What the widget shows in the bar is configurable.
 
+> [!WARNING]
+> **Not tested on a real Omarchy install.** This plugin was updated for the
+> changes in Omarchy 4.5 and 4.6 (up to 4.6.1) by checking it against
+> Omarchy's source code, but it hasn't been run on an actual Omarchy
+> machine yet. If something doesn't work, please
+> [open an issue](https://github.com/vinicgobbi/omarchy-plugin-media/issues).
+
 ## What it does
 
 - Bar widget with the play/pause state and the track text
